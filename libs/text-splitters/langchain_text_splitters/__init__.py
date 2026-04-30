@@ -87,9 +87,8 @@ _LAZY_IMPORTS: dict[str, str] = {
 
 
 def __getattr__(attr_name: str) -> object:
-    module_name = _LAZY_IMPORTS.get(attr_name)
-    if module_name is not None:
-        module = import_module(f".{module_name}", __spec__.parent)
+    if attr_name in _LAZY_IMPORTS:
+        module = import_module(f".{_LAZY_IMPORTS[attr_name]}", __spec__.parent)
         result = getattr(module, attr_name)
         globals()[attr_name] = result
         return result
